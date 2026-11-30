@@ -1,7 +1,7 @@
 # Zadanie 4 – odtworzenie bazy do punktu w czasie (PITR)
 
 Baza: kopia bloga z lekcji 16.
-Strategia: [strategia.md]
+Strategia: [strategia.md](strategia.md)
 
 ## Zrobione
 
