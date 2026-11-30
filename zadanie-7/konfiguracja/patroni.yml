@@ -1,0 +1,36 @@
+# Nazwa węzła, porty i katalog danych przychodzą ze zmiennych środowiskowych (ustawia je warstwa.sh),
+scope: sklep
+namespace: /lab17/
+
+etcd3:
+  hosts: 127.0.0.1:23791,127.0.0.1:23792,127.0.0.1:23793
+
+bootstrap:
+  dcs:
+    ttl: 30
+    loop_wait: 10
+    retry_timeout: 10
+    maximum_lag_on_failover: 1048576
+    synchronous_mode: true
+    postgresql:
+      use_pg_rewind: true
+      parameters:
+        wal_log_hints: "on"
+        max_wal_senders: 10
+        max_replication_slots: 10
+        archive_mode: "on"
+        archive_timeout: 60
+        archive_command: "test ! -f /srv/lab17/archiwum/%f && cp %p /srv/lab17/archiwum/%f"
+  initdb:
+    - encoding: UTF8
+    - locale: C.UTF-8
+    - data-checksums
+
+postgresql:
+  bin_dir: /usr/lib/postgresql/14/bin
+  parameters:
+    unix_socket_directories: /srv/lab17/run
+    shared_buffers: 128MB
+  pg_hba:
+    - host replication replikator 127.0.0.1/32 scram-sha-256
+    - host all         all        127.0.0.1/32 scram-sha-256
